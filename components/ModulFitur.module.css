@@ -1,0 +1,96 @@
+.valueProp {
+  margin-top: var(--space-4);
+  font-size: var(--text-body-lg);
+  color: var(--color-gray-500);
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+.body {
+  margin-top: var(--space-8);
+}
+
+.bodyWithImage {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .bodyWithImage {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+.figure {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--color-gray-100);
+  border: 1px solid var(--color-gray-300);
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+}
+
+.features {
+  list-style: none;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.bodyWithImage .features {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .bodyWithImage .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .bodyWithImage .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.featIcon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-teal);
+  color: var(--color-secondary-dark);
+}
+
+.featTitle {
+  font-size: var(--text-h4);
+  font-weight: 600;
+}
+
+.featDesc {
+  margin-top: var(--space-1);
+  font-size: var(--text-body-sm);
+  color: var(--color-gray-500);
+  line-height: 1.55;
+}

@@ -1,0 +1,133 @@
+.footer {
+  background: var(--color-dark);
+  color: rgba(255, 255, 255, 0.82);
+  padding-block: var(--space-16) var(--space-8);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: var(--space-12);
+}
+
+.brandCol {
+  max-width: 42ch;
+}
+
+.logoChip {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-white);
+  padding: 10px 16px;
+  border-radius: var(--radius-lg);
+}
+
+.logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+.blurb {
+  margin-top: var(--space-4);
+  font-size: var(--text-body-sm);
+  line-height: 1.7;
+}
+
+.socials {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  transition: background var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.socialLink:hover {
+  background: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+.colTitle {
+  font-size: var(--text-h4);
+  color: var(--color-white);
+  margin-bottom: var(--space-4);
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: var(--text-body-sm);
+  line-height: 1.6;
+}
+
+.contactList li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.contactIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-secondary-light);
+}
+
+.contactLink,
+.footLink {
+  transition: color var(--dur-fast) ease;
+}
+
+.contactLink:hover,
+.footLink:hover {
+  color: var(--color-secondary-light);
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--text-body-sm);
+}
+
+.bottomBar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-12);
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: var(--text-caption);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottomBar {
+    flex-direction: column;
+  }
+}

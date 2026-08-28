@@ -1,0 +1,127 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f7f7fb 0%, var(--color-white) 65%);
+  padding-block: var(--space-12) var(--space-16);
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: var(--space-20) var(--space-24);
+  }
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particles span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  opacity: 0.12;
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.headline {
+  margin-top: var(--space-2);
+  max-width: 14ch;
+}
+
+.sub {
+  margin-top: var(--space-6);
+  font-size: var(--text-body-lg);
+  color: var(--color-gray-500);
+  max-width: 46ch;
+}
+
+.heroCtas {
+  margin-top: var(--space-8);
+}
+
+.ctaStack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.trustLine {
+  margin-top: var(--space-8);
+  font-size: var(--text-body-sm);
+  color: var(--color-gray-500);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-gray-300);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.statIcon {
+  color: var(--color-secondary);
+}
+
+.statValue {
+  font-family: var(--font-heading-stack);
+  font-size: var(--text-h3);
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1.1;
+}
+
+.statLabel {
+  font-size: var(--text-body-sm);
+  color: var(--color-gray-500);
+}
+
+.imageWrap {
+  will-change: transform;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 24px 60px rgba(12, 24, 61, 0.18);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  .headline,
+  .sub {
+    max-width: none;
+  }
+
+  .imageWrap {
+    order: -1;
+    transform: none !important;
+  }
+}

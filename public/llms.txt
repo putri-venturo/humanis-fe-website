@@ -1,0 +1,26 @@
+# Humanis — Software HRIS Indonesia All-in-One
+
+> Humanis adalah software HRIS (Human Resource Information System) all-in-one buatan Indonesia
+> dengan Employee Self Service (ESS) paling komplit. Mengintegrasikan database karyawan,
+> absensi anti-manipulasi (GPS + face detection), payroll patuh regulasi Indonesia
+> (BPJS, PPh 21 skema TER), rekrutmen, dan employee survey dalam satu sistem.
+> Model berlangganan self-service, uji coba gratis 14 hari, tanpa biaya implementasi.
+> Dipakai 5.000++ karyawan di 100+ perusahaan. Basis R&D di Malang, Jawa Timur.
+
+## Halaman Utama
+
+- [Beranda](https://humanis.id/): Ringkasan produk, ESS flagship, demo absensi anti-manipulasi, harga transparan.
+- [Fitur](https://humanis.id/fitur): Enam modul inti — database karyawan, absensi anti fake GPS, payroll terintegrasi presensi, ESS, recruitment, employee survey.
+- [Harga](https://humanis.id/harga): Harga per karyawan per bulan, empat tier jumlah karyawan, kalkulator biaya, tanpa biaya implementasi.
+- [Berlangganan](https://humanis.id/berlangganan): Pilih paket, tentukan jumlah karyawan, mulai uji coba gratis 14 hari.
+
+## Legal
+
+- [Syarat & Ketentuan](https://humanis.id/syarat-ketentuan)
+- [Kebijakan Privasi](https://humanis.id/kebijakan-privasi)
+
+## Kontak
+
+- WhatsApp: +62 851-7754-7758
+- Email: hello@humanis.id
+- Alamat: Jl. Rinjani No. 26, Oro Oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur

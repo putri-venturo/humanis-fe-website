@@ -1,0 +1,47 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.headline {
+  margin-top: var(--space-2);
+  font-size: var(--text-h1);
+  max-width: 18ch;
+}
+
+.fomo {
+  margin-top: var(--space-6);
+  font-family: var(--font-heading-stack);
+  font-weight: 600;
+  font-size: var(--text-body-lg);
+  color: var(--color-secondary-light);
+  max-width: 50ch;
+}
+
+.sub {
+  margin-top: var(--space-3);
+  font-size: var(--text-body);
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 48ch;
+}
+
+.ctaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+  margin-top: var(--space-10);
+}
+
+.primary {
+  font-size: var(--text-body-lg);
+  padding: 18px 40px;
+}
+
+.guarantee {
+  margin-top: var(--space-6);
+  font-size: var(--text-body-sm);
+  color: rgba(255, 255, 255, 0.7);
+}
