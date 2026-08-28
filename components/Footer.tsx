@@ -33,7 +33,7 @@ export default function Footer() {
         <div className={styles.brandCol}>
           <span className={styles.logoChip}>
             <Image
-              src="/assets/logo-humanis-primary.png"
+              src="/assets/logo-humanis-white.png"
               alt="Humanis HRIS"
               title="Humanis — Kelola HR Lebih Praktis"
               width={181}

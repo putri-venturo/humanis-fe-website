@@ -39,11 +39,6 @@ test.describe("Beranda (/) — Humanis", () => {
       }),
     ).toBeVisible();
 
-    // Pricing — Payroll standalone must say "Hubungi untuk konfirmasi"
-    await expect(
-      page.getByText(/Hubungi untuk konfirmasi/i).first(),
-    ).toBeVisible();
-
     // CTA final
     await expect(
       page.getByRole("heading", { name: /Transformasi HRD Anda Sekarang/i }),

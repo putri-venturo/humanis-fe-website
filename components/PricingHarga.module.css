@@ -1,7 +1,74 @@
-.ribbon {
-  margin-top: var(--space-4);
+.eyebrowCenter {
+  display: block;
+  text-align: center;
+}
+
+/* Toggle siklus penagihan (Pertahun / Perbulan) */
+.billingToggle {
+  display: flex;
+  width: fit-content;
+  margin: var(--space-6) auto 0;
+  padding: 4px;
+  gap: 4px;
+  background: var(--color-gray-100);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-full);
+}
+
+.billingTab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 22px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading-stack);
   font-size: var(--text-body-sm);
-  color: var(--color-secondary-dark);
+  font-weight: 600;
+  color: var(--color-gray-500);
+  cursor: pointer;
+  transition: color var(--dur-base) var(--ease-out-quart),
+    background var(--dur-base) var(--ease-out-quart),
+    box-shadow var(--dur-base) var(--ease-out-quart);
+}
+
+.billingTab:hover:not(.billingTabActive) {
+  color: var(--color-primary);
+}
+
+.billingTab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.billingTabActive {
+  color: var(--color-white);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  box-shadow: 0 6px 16px rgba(12, 24, 61, 0.18);
+}
+
+.billingSave {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.billingTabActive .billingSave {
+  background: var(--color-white);
+  color: var(--color-primary);
+}
+
+@media (max-width: 480px) {
+  .billingTab {
+    padding: 10px 16px;
+  }
 }
 
 .grid {
@@ -20,7 +87,6 @@
 @media (min-width: 1024px) {
   .grid {
     grid-template-columns: repeat(3, 1fr);
-    align-items: start;
   }
 }
 
@@ -33,18 +99,33 @@
   border-radius: var(--radius-xl);
   padding: var(--space-6);
   box-shadow: 0 2px 8px rgba(12, 24, 61, 0.06);
+  transition: transform var(--dur-base) var(--ease-out-quart),
+    box-shadow var(--dur-base) var(--ease-out-quart),
+    border-color var(--dur-base) var(--ease-out-quart);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-primary-light);
+  box-shadow: 0 18px 36px rgba(12, 24, 61, 0.14);
 }
 
 .cardPopular {
-  border: 2px solid var(--color-primary);
   box-shadow: 0 12px 28px rgba(12, 24, 61, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:hover {
+    transform: none;
+  }
 }
 
 .badge {
   position: absolute;
   top: calc(-1 * var(--space-3));
   left: var(--space-6);
-  background: var(--color-primary);
+  background: var(--color-secondary);
   color: var(--color-white);
   font-size: var(--text-caption);
   font-weight: 700;
@@ -148,11 +229,4 @@
 
 .cardCtas .btn {
   width: 100%;
-}
-
-.disclaimer {
-  margin-top: var(--space-8);
-  font-size: var(--text-caption);
-  color: var(--color-gray-500);
-  max-width: 60ch;
 }

@@ -1,4 +1,6 @@
-import Image from "next/image";
+"use client";
+
+import { useRef, useState } from "react";
 import {
   Database,
   Activity,
@@ -43,23 +45,24 @@ import {
   Download,
   type LucideIcon,
 } from "lucide-react";
-import AnimatedSection from "./AnimatedSection";
+import navStyles from "./FiturSubNav.module.css";
 import styles from "./ModulFitur.module.css";
 
 type Feature = { title: string; desc: string; icon: LucideIcon };
 type Module = {
   id: string;
   n: number;
+  navLabel: string;
   title: string;
   valueProp: string;
   features: Feature[];
-  image?: { src: string; alt: string; title: string; w: number; h: number };
 };
 
 const MODULES: Module[] = [
   {
     id: "database-karyawan",
     n: 1,
+    navLabel: "Database Karyawan",
     title: "Database Karyawan Terpusat",
     valueProp:
       "Semua data karyawan dan seluruh cabang dalam satu standar. Kontrol cabang terpusat, approval lintas perusahaan, dan hak akses sesuai peran menjaga data tetap rapi dan aman.",
@@ -77,16 +80,10 @@ const MODULES: Module[] = [
   {
     id: "absensi",
     n: 2,
+    navLabel: "Absensi",
     title: "Absensi Anti Fake GPS",
     valueProp:
       "Absensi akurat, efisien, dan anti manipulasi: GPS location tracking, face detection, dan aturan 1 device 1 karyawan mengunci setiap presensi dari titip absen dan fake GPS. Kini presensi cukup dari HP masing-masing karyawan dan otomatis tercatat ke sistem payroll.",
-    image: {
-      src: "/assets/marketing-carousel-presensi-payroll-approval.jpg",
-      alt: "Aplikasi absensi anti fake GPS Humanis dengan GPS lock dan face detection",
-      title: "Absensi mobile anti-manipulasi Humanis — GPS dan face detection",
-      w: 2048,
-      h: 1155,
-    },
     features: [
       { title: "Check Clock Mobile", desc: "Presensi dari HP untuk WFH dan multi-lokasi, dengan aturan absensi khusus per divisi.", icon: Smartphone },
       { title: "Anti Manipulasi Berlapis", desc: "GPS tracking, face detection, dan 1 device 1 karyawan mencegah titip absen dan fake GPS.", icon: MapPin },
@@ -101,16 +98,10 @@ const MODULES: Module[] = [
   {
     id: "payroll",
     n: 3,
+    navLabel: "Payroll",
     title: "Payroll Terintegrasi Presensi",
     valueProp:
       "Menghubungkan data presensi dan karyawan langsung ke penggajian — hemat waktu, akurat, dan bebas stress. Smart Payroll menghitung gaji dari satu sumber data yang sama sepanjang bulan, tanpa rumus manual.",
-    image: {
-      src: "/assets/feature-smart-payroll-regulasi-indonesia.jpg",
-      alt: "Smart Payroll Humanis patuh regulasi Indonesia: PPh 21 TER dan BPJS otomatis",
-      title: "Payroll Humanis — PPh 21 TER dan BPJS otomatis, siap bank disbursement",
-      w: 1056,
-      h: 574,
-    },
     features: [
       { title: "Smart Payroll", desc: "Perhitungan gaji akurat dan cepat karena terintegrasi database karyawan dan presensi.", icon: Calculator },
       { title: "Komponen Gaji Lengkap", desc: "Tunjangan, bonus, dan THR terhitung otomatis; fleksibel per jam, harian, atau bulanan.", icon: Coins },
@@ -125,16 +116,10 @@ const MODULES: Module[] = [
   {
     id: "ess",
     n: 4,
+    navLabel: "ESS",
     title: "Employee Self Service Terkomplit",
     valueProp:
       "Semua pengajuan karyawan ter-update secara real-time dengan HR system yang terintegrasi. Izin, cuti, reimbursement, lembur, bahkan pinjaman diurus sendiri oleh karyawan dari HP.",
-    image: {
-      src: "/assets/feature-stress-free-solution-mobile-mockup.jpg",
-      alt: "Aplikasi mobile Employee Self Service Humanis di Android dan iOS",
-      title: "Employee Self Service Humanis — pengajuan real-time dari ponsel karyawan",
-      w: 1699,
-      h: 1932,
-    },
     features: [
       { title: "Pengajuan Mandiri Real-Time", desc: "Izin, cuti, reimbursement, lembur, dan pinjaman diajukan sendiri, langsung ter-update.", icon: Send },
       { title: "Approval Instan Bertingkat", desc: "Persetujuan instan, bisa berjenjang dan lintas perusahaan.", icon: CheckCheck },
@@ -147,6 +132,7 @@ const MODULES: Module[] = [
   {
     id: "recruitment",
     n: 5,
+    navLabel: "Recruitment",
     title: "Rekrutmen Dalam Satu Aplikasi",
     valueProp:
       "Posting lowongan, terima lamaran, seleksi kandidat, dan jadwalkan wawancara langsung dari aplikasi. Hemat waktu, minim kesalahan, dan pastikan setiap posisi terisi oleh kandidat terbaik dengan proses yang transparan dan efisien.",
@@ -163,6 +149,7 @@ const MODULES: Module[] = [
   {
     id: "employee-survey",
     n: 6,
+    navLabel: "Employee Survey",
     title: "Employee Survey & Insight",
     valueProp:
       "Dapatkan insight yang akurat, real-time, dan siap dipakai untuk keputusan strategis. Meningkatkan engagement, mengurangi turnover.",
@@ -179,57 +166,79 @@ const MODULES: Module[] = [
 ];
 
 export default function ModulFitur() {
+  const [activeId, setActiveId] = useState<string>(MODULES[0].id);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const active = MODULES.find((m) => m.id === activeId) ?? MODULES[0];
+
+  const onTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const dir = e.key === "ArrowRight" ? 1 : -1;
+    const next = MODULES[(idx + dir + MODULES.length) % MODULES.length];
+    setActiveId(next.id);
+    tabRefs.current[next.id]?.focus();
+  };
+
   return (
     <>
-      {MODULES.map((m, idx) => {
-        const muted = idx % 2 === 1;
-        return (
-          <AnimatedSection
-            key={m.id}
-            id={m.id}
-            className={`section ${muted ? "section--muted" : ""}`}
-          >
-            <div className="container">
-              <span className="eyebrow">Modul {m.n} dari 6</span>
-              <h2 className="sectionTitle">{m.title}</h2>
-              <p className={styles.valueProp}>{m.valueProp}</p>
+      <nav className={navStyles.nav} aria-label="Navigasi modul fitur">
+        <div className={`container ${navStyles.inner}`} role="tablist" aria-label="Modul fitur">
+          {MODULES.map((m, idx) => {
+            const isActive = m.id === activeId;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                role="tab"
+                id={`tab-${m.id}`}
+                aria-selected={isActive}
+                aria-controls={`panel-${m.id}`}
+                tabIndex={isActive ? 0 : -1}
+                ref={(el) => {
+                  tabRefs.current[m.id] = el;
+                }}
+                className={`${navStyles.chip} ${isActive ? navStyles.chipActive : ""}`}
+                onClick={() => setActiveId(m.id)}
+                onKeyDown={(e) => onTabKeyDown(e, idx)}
+                title={`Lihat fitur ${m.navLabel}`}
+              >
+                {m.navLabel}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
-              <div className={`${styles.body} ${m.image ? styles.bodyWithImage : ""}`}>
-                {m.image ? (
-                  <div className={styles.figure}>
-                    <Image
-                      src={m.image.src}
-                      alt={m.image.alt}
-                      title={m.image.title}
-                      width={m.image.w}
-                      height={m.image.h}
-                      className={styles.img}
-                      sizes="(max-width: 900px) 100vw, 40vw"
-                    />
-                  </div>
-                ) : null}
+      <section
+        className="section"
+        id={`panel-${active.id}`}
+        role="tabpanel"
+        aria-labelledby={`tab-${active.id}`}
+      >
+        <div className="container">
+          <h2 className="sectionTitle">{active.title}</h2>
+          <p className={styles.valueProp}>{active.valueProp}</p>
 
-                <ul className={styles.features}>
-                  {m.features.map((f) => {
-                    const Icon = f.icon;
-                    return (
-                      <li key={f.title} className={`stagger-item ${styles.feature}`}>
-                        <span className={styles.featIcon}>
-                          <Icon size={20} aria-hidden />
-                        </span>
-                        <div>
-                          <h3 className={styles.featTitle}>{f.title}</h3>
-                          <p className={styles.featDesc}>{f.desc}</p>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </div>
-          </AnimatedSection>
-        );
-      })}
+          <div className={styles.body}>
+            <ul className={styles.features}>
+              {active.features.map((f) => {
+                const Icon = f.icon;
+                return (
+                  <li key={f.title} className={styles.feature}>
+                    <span className={styles.featIcon}>
+                      <Icon size={20} aria-hidden />
+                    </span>
+                    <div>
+                      <h3 className={styles.featTitle}>{f.title}</h3>
+                      <p className={styles.featDesc}>{f.desc}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

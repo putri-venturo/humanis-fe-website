@@ -17,6 +17,7 @@ const NAV_LINKS = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [testimoniInView, setTestimoniInView] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -37,6 +38,28 @@ export default function Header() {
     };
   }, [open]);
 
+  // Scrollspy: highlight "Testimoni" when the #testimoni section is on screen (beranda only)
+  useEffect(() => {
+    if (pathname !== "/") {
+      setTestimoniInView(false);
+      return;
+    }
+    const el = document.getElementById("testimoni");
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setTestimoniInView(entry.isIntersecting),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [pathname]);
+
+  const isActive = (href: string) => {
+    if (href === "/#testimoni") return pathname === "/" && testimoniInView;
+    if (href === "/") return pathname === "/" && !testimoniInView;
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
       <div className={`container ${styles.bar}`}>
@@ -53,17 +76,21 @@ export default function Header() {
         </Link>
 
         <nav className={styles.navDesktop} aria-label="Navigasi utama">
-          {NAV_LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={styles.navLink}
-              title={`Buka halaman ${l.label}`}
-              aria-label={`Buka halaman ${l.label}`}
-            >
-              {l.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((l) => {
+            const active = isActive(l.href);
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`${styles.navLink} ${active ? styles.navLinkActive : ""}`}
+                title={`Buka halaman ${l.label}`}
+                aria-label={`Buka halaman ${l.label}`}
+                aria-current={active ? "page" : undefined}
+              >
+                {l.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className={styles.actions}>
@@ -94,17 +121,21 @@ export default function Header() {
         hidden={!open}
       >
         <nav className={styles.drawerNav} aria-label="Navigasi seluler">
-          {NAV_LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={styles.drawerLink}
-              title={`Buka halaman ${l.label}`}
-              aria-label={`Buka halaman ${l.label}`}
-            >
-              {l.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((l) => {
+            const active = isActive(l.href);
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`${styles.drawerLink} ${active ? styles.drawerLinkActive : ""}`}
+                title={`Buka halaman ${l.label}`}
+                aria-label={`Buka halaman ${l.label}`}
+                aria-current={active ? "page" : undefined}
+              >
+                {l.label}
+              </Link>
+            );
+          })}
           <Link
             href="/berlangganan"
             className={`btn btnPrimary ${styles.drawerCta}`}

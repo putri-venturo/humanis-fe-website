@@ -77,12 +77,14 @@ export default function ModulBeranda() {
   return (
     <section className="section">
       <div className="container">
-        <span className="eyebrow">Key HRIS Software Feature</span>
-        <h2 className="sectionTitle">Fitur Utama Software HRIS</h2>
-        <p className="sectionLead">
-          Enam modul dalam satu sistem all-in-one. Mulai dari modul yang Anda butuhkan, tambah kapan
-          saja.
-        </p>
+        <div className={styles.header}>
+          <span className="eyebrow">Key HRIS Software Feature</span>
+          <h2 className="sectionTitle">Fitur Utama Software HRIS</h2>
+          <p className="sectionLead">
+            Enam modul dalam satu sistem all-in-one. Mulai dari modul yang Anda butuhkan, tambah kapan
+            saja.
+          </p>
+        </div>
 
         <div className={styles.gridWrap}>
           <SwipeableCards

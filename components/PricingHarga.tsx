@@ -1,7 +1,33 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
 import styles from "./PricingHarga.module.css";
+
+type Billing = "annual" | "monthly";
+
+/** Diskon efektif per karyawan bila ditagih tahunan. */
+const ANNUAL_DISCOUNT = 0.35;
+
+/** "Rp 15.000" -> 15000 */
+function parseRp(v: string): number {
+  return Number(v.replace(/[^\d]/g, ""));
+}
+
+/** 15000 -> "Rp 15.000" */
+function formatRp(n: number): string {
+  return `Rp ${n.toLocaleString("id-ID")}`;
+}
+
+/** Harga per karyawan / bulan sesuai siklus penagihan (dibulatkan ke 500 terdekat). */
+function priceFor(monthly: string, billing: Billing): string {
+  if (monthly === "__contact__") return monthly;
+  if (billing === "monthly") return monthly;
+  const annual = parseRp(monthly) * (1 - ANNUAL_DISCOUNT);
+  return formatRp(Math.round(annual / 500) * 500);
+}
 
 type Pkg = {
   slug: string;
@@ -69,18 +95,38 @@ const PACKAGES: Pkg[] = [
 ];
 
 export default function PricingHarga() {
+  const [billing, setBilling] = useState<Billing>("annual");
+
   return (
     <AnimatedSection id="paket" className="section">
       <div className="container">
-        <span className="eyebrow">Pilih Paket Modul</span>
-        <h2 className="sectionTitle">Harga Fleksibel Sesuai Jumlah Karyawan</h2>
-        <p className="sectionLead">
-          Bayar per karyawan per bulan. Makin banyak karyawan, makin hemat per orang.
-          Satu produk all-in-one, bukan modul terpisah berbayar.
-        </p>
-        <p className={styles.ribbon}>
-          Tier lebih besar <strong>14% / 28% / 43% lebih hemat</strong> per karyawan.
-        </p>
+        <span className={`eyebrow ${styles.eyebrowCenter}`}>Pilih Paket Modul</span>
+
+        <div
+          className={styles.billingToggle}
+          role="tablist"
+          aria-label="Siklus penagihan"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={billing === "annual"}
+            className={`${styles.billingTab} ${billing === "annual" ? styles.billingTabActive : ""}`}
+            onClick={() => setBilling("annual")}
+          >
+            Pertahun
+            <span className={styles.billingSave}>Hemat 35%</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={billing === "monthly"}
+            className={`${styles.billingTab} ${billing === "monthly" ? styles.billingTabActive : ""}`}
+            onClick={() => setBilling("monthly")}
+          >
+            Perbulan
+          </button>
+        </div>
 
         <div className={styles.grid}>
           {PACKAGES.map((p) => (
@@ -113,7 +159,7 @@ export default function PricingHarga() {
                     ) : (
                       <tr>
                         {p.tiers.map((price, i) => (
-                          <td key={i}>{price}</td>
+                          <td key={i}>{priceFor(price, billing)}</td>
                         ))}
                       </tr>
                     )}
@@ -121,7 +167,10 @@ export default function PricingHarga() {
                 </table>
               </div>
 
-              <p className={styles.unit}>karyawan / bulan &middot; per tier jumlah karyawan</p>
+              <p className={styles.unit}>
+                karyawan / bulan &middot;{" "}
+                {billing === "annual" ? "ditagih tahunan" : "ditagih bulanan"}
+              </p>
               {p.contactNote ? (
                 <p className={styles.contactNote}>{p.contactNote}</p>
               ) : null}
@@ -144,23 +193,10 @@ export default function PricingHarga() {
                 >
                   Coba Gratis
                 </Link>
-                <Link
-                  href={`/berlangganan?paket=${p.slug}`}
-                  className="btn btnSecondary"
-                  title={`Berlangganan paket ${p.name}`}
-                  aria-label={`Berlangganan paket ${p.name}`}
-                >
-                  Berlangganan
-                </Link>
               </div>
             </div>
           ))}
         </div>
-
-        <p className={styles.disclaimer}>
-          Harga acuan dari company profile; price list resmi sedang dikonfirmasi.
-          Per karyawan / bulan. Tanpa biaya implementasi. Uji coba gratis 14 hari.
-        </p>
       </div>
     </AnimatedSection>
   );

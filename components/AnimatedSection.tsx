@@ -10,13 +10,13 @@ type Props = {
 };
 
 /**
- * Anime.js scroll-reveal HOC (SKILL.md GATE 3.4 / AGENTS.md PASAL III.2).
- * - IntersectionObserver + window.scrollY direction tracking.
- * - Animates ONLY on viewport-enter AND scroll direction === down.
- * - Resets to { opacity: 0, translateY: 30 } on viewport-exit so it can replay.
- * - Also staggers `.stagger-item` children with stagger(100).
+ * Anime.js scroll-reveal HOC.
+ * - IntersectionObserver, reveal-once then stay visible (any scroll direction).
+ * - Never resets on viewport-exit — scrolling back up must never leave a blank
+ *   section (that was the old direction-gated bug).
+ * - Staggers `.stagger-item` children with stagger(100).
+ * - Safety timeout forces visibility if the observer never fires.
  * - Cleanup: utils.remove(targets) + observer.disconnect().
- * - No `once: true`, no reverse/bidirectional.
  */
 export default function AnimatedSection({ children, className, id }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -25,70 +25,74 @@ export default function AnimatedSection({ children, className, id }: Props) {
     const el = ref.current;
     if (!el) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const items = Array.from(el.querySelectorAll<HTMLElement>(".stagger-item"));
 
-    if (prefersReduced) {
-      el.style.opacity = "1";
-      el.style.transform = "none";
-      items.forEach((i) => {
-        i.style.opacity = "1";
-        i.style.transform = "none";
+    const reveal = (animated: boolean) => {
+      if (!animated) {
+        utils.set(el, { opacity: 1, translateY: 0 });
+        el.style.transform = "";
+        if (items.length) utils.set(items, { opacity: 1, translateY: 0 });
+        return;
+      }
+      animate(el, {
+        opacity: [0, 1],
+        translateY: [30, 0],
+        duration: 800,
+        ease: "outCubic",
+        onComplete: () => {
+          // clear inline transform so descendant position:sticky keeps working
+          el.style.transform = "";
+        },
       });
+      if (items.length) {
+        animate(items, {
+          opacity: [0, 1],
+          translateY: [20, 0],
+          duration: 620,
+          delay: stagger(100),
+          ease: "outCubic",
+        });
+      }
+    };
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      reveal(false);
       return;
     }
-
-    let lastY = window.scrollY;
 
     utils.set(el, { opacity: 0, translateY: 30 });
     if (items.length) utils.set(items, { opacity: 0, translateY: 20 });
 
+    let done = false;
+    let safety = 0;
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const currentY = window.scrollY;
-        const scrollingDown = currentY >= lastY;
-        lastY = currentY;
-
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            if (scrollingDown) {
-              animate(el, {
-                opacity: [0, 1],
-                translateY: [30, 0],
-                duration: 800,
-                ease: "outCubic",
-                onComplete: () => {
-                  // clear inline transform so descendant position:sticky keeps working
-                  el.style.transform = "";
-                },
-              });
-              if (items.length) {
-                animate(items, {
-                  opacity: [0, 1],
-                  translateY: [20, 0],
-                  duration: 620,
-                  delay: stagger(100),
-                  ease: "outCubic",
-                });
-              }
-            }
-          } else {
-            utils.remove(el);
-            utils.set(el, { opacity: 0, translateY: 30 });
-            if (items.length) {
-              utils.remove(items);
-              utils.set(items, { opacity: 0, translateY: 20 });
-            }
+          if (entry.isIntersecting && !done) {
+            done = true;
+            observer.disconnect();
+            window.clearTimeout(safety);
+            reveal(true);
           }
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.01, rootMargin: "0px 0px -8% 0px" }
     );
-
     observer.observe(el);
+
+    // if the observer never fires (edge cases), don't leave the section blank
+    safety = window.setTimeout(() => {
+      if (done) return;
+      done = true;
+      observer.disconnect();
+      reveal(false);
+    }, 2500);
 
     return () => {
       observer.disconnect();
+      window.clearTimeout(safety);
       utils.remove(el);
       if (items.length) utils.remove(items);
     };

@@ -45,6 +45,7 @@
 }
 
 .navLink {
+  position: relative;
   font-family: var(--font-heading-stack);
   font-weight: 600;
   font-size: var(--text-body);
@@ -55,6 +56,22 @@
 
 .navLink:hover {
   color: var(--color-primary);
+}
+
+.navLinkActive,
+.navLinkActive:hover {
+  color: var(--color-primary);
+}
+
+.navLinkActive::after {
+  content: "";
+  position: absolute;
+  left: var(--space-1);
+  right: var(--space-1);
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-primary);
 }
 
 .actions {
@@ -111,6 +128,13 @@
 .drawerLink:hover {
   background: var(--color-gray-100);
   color: var(--color-primary);
+}
+
+.drawerLinkActive,
+.drawerLinkActive:hover {
+  background: var(--color-gray-100);
+  color: var(--color-primary);
+  box-shadow: inset 3px 0 0 var(--color-primary);
 }
 
 .drawerCta {

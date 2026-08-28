@@ -34,25 +34,32 @@ export default function ProblemBeranda() {
   return (
     <section className="section section--muted">
       <div className="container">
-        <span className="eyebrow">Sebelum Humanis</span>
-        <h2 className="sectionTitle">Administrasi Karyawan Masih Jadi Masalah?</h2>
-        <p className="sectionLead">
-          Lima hambatan yang bikin HR lembur tiap akhir bulan &mdash; dan apa ruginya bila dibiarkan.
-        </p>
+        <div className={styles.layout}>
+          <div className={styles.intro}>
+            <span className="eyebrow">Sebelum Pakai Humanis</span>
+            <h2 className="sectionTitle">Administrasi Karyawan Masih Jadi Masalah?</h2>
+            <p className="sectionLead">
+              Lima hambatan yang bikin HR lembur tiap akhir bulan &mdash; dan apa ruginya bila
+              dibiarkan.
+            </p>
+          </div>
 
-        <ul className={styles.grid}>
-          {ITEMS.map(({ Icon, title, desc }) => (
-            <li key={title} className={`stagger-item card ${styles.card}`}>
-              <span className={styles.iconWrap}>
-                <AmbientIcon>
-                  <Icon size={24} aria-hidden="true" className={styles.icon} />
-                </AmbientIcon>
-              </span>
-              <h3 className={styles.cardTitle}>{title}</h3>
-              <p className={styles.cardDesc}>{desc}</p>
-            </li>
-          ))}
-        </ul>
+          <ul className={styles.list}>
+            {ITEMS.map(({ Icon, title, desc }) => (
+              <li key={title} className={`stagger-item ${styles.item}`}>
+                <span className={styles.iconWrap}>
+                  <AmbientIcon>
+                    <Icon size={24} aria-hidden="true" className={styles.icon} />
+                  </AmbientIcon>
+                </span>
+                <div className={styles.text}>
+                  <h3 className={styles.cardTitle}>{title}</h3>
+                  <p className={styles.cardDesc}>{desc}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <p className={styles.closing}>Semua ini selesai dalam satu sistem. Lihat caranya di bawah.</p>
       </div>

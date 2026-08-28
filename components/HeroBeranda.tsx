@@ -4,14 +4,11 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { animate, stagger, utils } from "animejs";
-import { Users, Building2, LayoutGrid } from "lucide-react";
-import StatCounter from "./StatCounter";
 import styles from "./HeroBeranda.module.css";
 
 const STATS = [
-  { value: "5.000++", label: "karyawan", Icon: Users },
-  { value: "100+", label: "perusahaan", Icon: Building2 },
-  { value: "25", label: "fitur", Icon: LayoutGrid },
+  { value: "5.000++", label: "karyawan" },
+  { value: "100+", label: "perusahaan" },
 ];
 
 export default function HeroBeranda() {
@@ -84,36 +81,20 @@ export default function HeroBeranda() {
           </p>
 
           <div className={`btnGroup ${styles.heroCtas}`}>
-            <span className={styles.ctaStack}>
-              <Link
-                href="/berlangganan"
-                className="btn btnPrimary"
-                title="Coba Humanis gratis 14 hari"
-                aria-label="Coba gratis — berlangganan Humanis"
-              >
-                Coba Gratis
-              </Link>
-              <span className="microcopy">14 hari, tanpa biaya implementasi</span>
-            </span>
             <Link
-              href="/harga"
-              className="btn btnSecondary"
-              title="Lihat harga software HRIS Humanis"
-              aria-label="Lihat halaman Harga"
+              href="/berlangganan"
+              className="btn btnPrimary"
+              title="Daftar Humanis sekarang"
+              aria-label="Daftar sekarang — berlangganan Humanis"
             >
-              Lihat Harga
+              Daftar Sekarang Juga
             </Link>
           </div>
 
-          <p className={styles.trustLine}>
-            5.000++ karyawan &middot; 100+ perusahaan telah membuktikan efektivitasnya
-          </p>
-
           <ul className={styles.stats}>
-            {STATS.map(({ value, label, Icon }) => (
+            {STATS.map(({ value, label }) => (
               <li key={label} className={styles.stat}>
-                <Icon size={22} aria-hidden="true" className={styles.statIcon} />
-                <StatCounter value={value} className={styles.statValue} />
+                <span className={styles.statValue}>{value}</span>
                 <span className={styles.statLabel}>{label}</span>
               </li>
             ))}
@@ -122,7 +103,7 @@ export default function HeroBeranda() {
 
         <div ref={imageWrapRef} className={styles.imageWrap}>
           <Image
-            src="/assets/hero-humanis-multidevice-dashboard.jpg"
+            src="/assets/hero-humanis-multidevice-dashboard.png"
             alt="Software HRIS Indonesia Humanis — dashboard HR all-in-one di laptop, tablet, dan ponsel"
             title="Software HRIS Indonesia Humanis — dashboard HR all-in-one di laptop, tablet, dan ponsel"
             width={1728}

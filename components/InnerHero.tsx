@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import styles from "./InnerHero.module.css";
@@ -5,11 +6,11 @@ import styles from "./InnerHero.module.css";
 type Cta = { label: string; href: string; title: string; microcopy?: string };
 
 type Props = {
-  crumb: string;
-  eyebrow: string;
-  headline: string;
+  crumb?: string;
+  eyebrow?: string;
+  headline: ReactNode;
   sub: string;
-  primary: Cta;
+  primary?: Cta;
   secondary?: Cta;
   trustLine?: string;
 };
@@ -30,43 +31,47 @@ export default function InnerHero({
   return (
     <section className={styles.hero}>
       <div className={`container ${styles.inner}`}>
-        <nav className={styles.breadcrumb} aria-label="Remah roti">
-          <Link href="/" title="Kembali ke Beranda Humanis" aria-label="Kembali ke Beranda Humanis">
-            Beranda
-          </Link>
-          <ChevronRight size={14} aria-hidden="true" />
-          <span aria-current="page">{crumb}</span>
-        </nav>
+        {crumb ? (
+          <nav className={styles.breadcrumb} aria-label="Remah roti">
+            <Link href="/" title="Kembali ke Beranda Humanis" aria-label="Kembali ke Beranda Humanis">
+              Beranda
+            </Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span aria-current="page">{crumb}</span>
+          </nav>
+        ) : null}
 
-        <span className="eyebrow">{eyebrow}</span>
+        {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
         <h1 className={styles.headline}>{headline}</h1>
         <p className={styles.sub}>{sub}</p>
 
-        <div className={`btnGroup ${styles.ctas}`}>
-          <span className={styles.ctaStack}>
-            <Link
-              href={primary.href}
-              className="btn btnPrimary"
-              title={primary.title}
-              aria-label={primary.title}
-            >
-              {primary.label}
-            </Link>
-            {primary.microcopy ? (
-              <span className="microcopy">{primary.microcopy}</span>
+        {primary ? (
+          <div className={`btnGroup ${styles.ctas}`}>
+            <span className={styles.ctaStack}>
+              <Link
+                href={primary.href}
+                className="btn btnPrimary"
+                title={primary.title}
+                aria-label={primary.title}
+              >
+                {primary.label}
+              </Link>
+              {primary.microcopy ? (
+                <span className="microcopy">{primary.microcopy}</span>
+              ) : null}
+            </span>
+            {secondary ? (
+              <Link
+                href={secondary.href}
+                className="btn btnSecondary"
+                title={secondary.title}
+                aria-label={secondary.title}
+              >
+                {secondary.label}
+              </Link>
             ) : null}
-          </span>
-          {secondary ? (
-            <Link
-              href={secondary.href}
-              className="btn btnSecondary"
-              title={secondary.title}
-              aria-label={secondary.title}
-            >
-              {secondary.label}
-            </Link>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
 
         {trustLine ? <p className={styles.trustLine}>{trustLine}</p> : null}
       </div>

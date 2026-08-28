@@ -5,8 +5,6 @@ import HeroBeranda from "@/components/HeroBeranda";
 import ProblemBeranda from "@/components/ProblemBeranda";
 import EssBeranda from "@/components/EssBeranda";
 import ModulBeranda from "@/components/ModulBeranda";
-import DemoAbsensiBeranda from "@/components/DemoAbsensiBeranda";
-import PricingBeranda from "@/components/PricingBeranda";
 import OnboardingBeranda from "@/components/OnboardingBeranda";
 import CtaBeranda from "@/components/CtaBeranda";
 
@@ -141,15 +139,7 @@ export default function Home() {
       </AnimatedSection>
 
       <AnimatedSection>
-        <DemoAbsensiBeranda />
-      </AnimatedSection>
-
-      <AnimatedSection>
         <SocialProofBeranda />
-      </AnimatedSection>
-
-      <AnimatedSection>
-        <PricingBeranda />
       </AnimatedSection>
 
       <AnimatedSection>
