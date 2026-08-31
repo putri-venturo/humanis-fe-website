@@ -62,7 +62,11 @@ export default function EssBeranda() {
         <div className={styles.layout}>
           <div className={styles.main}>
             <span className="eyebrow eyebrow--onDark">Stress-Free Solutions</span>
-            <h2 className="sectionTitle">Employee Self Service Paling Komplit</h2>
+            <h2 className="sectionTitle">
+              Employee Self Service
+              <br />
+              Paling Komplit
+            </h2>
             <p className={styles.valueProp}>
               Semua pengajuan karyawan ter-update real-time dengan HR system yang terintegrasi.
             </p>

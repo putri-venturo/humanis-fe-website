@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import InnerHero from "@/components/InnerHero";
+import ComplianceCard from "@/components/ComplianceCard";
 import ModulFitur from "@/components/ModulFitur";
 import CtaNavy from "@/components/CtaNavy";
 
@@ -90,10 +91,14 @@ export default function FiturPage() {
           href: "/berlangganan",
           title: "Coba Humanis gratis 14 hari",
         }}
-      />
+      >
+        <ComplianceCard />
+      </InnerHero>
       <ModulFitur />
       <CtaNavy
         id="mulai"
+        tone="neutral"
+        media={{ videoSrc: "/assets/humanis-ess-preview.mp4" }}
         headline="Coba Semua Modul Humanis"
         sub="Seperti 100+ perusahaan lain, jalankan absensi anti fake GPS dan payroll patuh regulasi dalam 14 hari gratis."
         primary={{

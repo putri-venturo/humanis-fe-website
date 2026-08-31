@@ -4,7 +4,7 @@ import Image from "next/image";
 import styles from "./FloatingWhatsApp.module.css";
 
 const WA_HREF =
-  "https://wa.me/6285177547758?text=Halo%20Humanis%2C%20saya%20mau%20tanya-tanya%20dulu";
+  "https://wa.me/6285177547758?text=Halo%20Humanis%2C%20saya%20mau%20konsultasi%20dulu";
 
 export default function FloatingWhatsApp() {
   return (
@@ -13,8 +13,8 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       className={styles.pill}
-      title="Tanya-tanya dulu lewat WhatsApp"
-      aria-label="Tanya-tanya dulu lewat WhatsApp Humanis"
+      title="Hubungi Kami lewat WhatsApp — konsultasi 100% gratis"
+      aria-label="Hubungi Kami lewat WhatsApp Humanis — konsultasi 100% gratis"
     >
       <span className={styles.iconWrap}>
         <Image
@@ -26,7 +26,10 @@ export default function FloatingWhatsApp() {
           className={styles.icon}
         />
       </span>
-      <span className={styles.label}>Tanya-tanya dulu?</span>
+      <span className={styles.label}>
+        <strong className={styles.labelTitle}>Hubungi Kami</strong>
+        <span className={styles.labelSub}>Konsultasi 100% Gratis!</span>
+      </span>
     </a>
   );
 }

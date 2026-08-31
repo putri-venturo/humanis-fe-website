@@ -3,6 +3,22 @@
   margin-inline: auto;
 }
 
+.headCentered {
+  text-align: center;
+}
+
+.headCentered :global(.sectionTitle),
+.headCentered .subtitle {
+  margin-inline: auto;
+}
+
+.subtitle {
+  margin-top: var(--space-3);
+  font-size: var(--text-body);
+  color: var(--color-gray-500);
+  max-width: 60ch;
+}
+
 .list {
   display: flex;
   flex-direction: column;
@@ -32,7 +48,7 @@
   cursor: pointer;
   text-align: left;
   font-family: var(--font-heading-stack);
-  font-size: var(--text-h4);
+  font-size: var(--text-body-lg);
   font-weight: 600;
   color: var(--color-dark);
   min-height: 44px;

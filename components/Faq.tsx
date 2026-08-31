@@ -10,17 +10,22 @@ type Props = {
   id?: string;
   eyebrow?: string;
   title: string;
+  subtitle?: string;
+  centered?: boolean;
   items: QA[];
 };
 
-export default function Faq({ id, eyebrow, title, items }: Props) {
+export default function Faq({ id, eyebrow, title, subtitle, centered, items }: Props) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
     <section id={id} className="section section--muted">
       <div className={`container ${styles.wrap}`}>
-        {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
-        <h2 className="sectionTitle">{title}</h2>
+        <div className={`${styles.head} ${centered ? styles.headCentered : ""}`}>
+          {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
+          <h2 className="sectionTitle">{title}</h2>
+          {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
+        </div>
 
         <div className={styles.list}>
           {items.map((it, i) => {

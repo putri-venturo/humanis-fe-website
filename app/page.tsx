@@ -6,10 +6,41 @@ import ProblemBeranda from "@/components/ProblemBeranda";
 import EssBeranda from "@/components/EssBeranda";
 import ModulBeranda from "@/components/ModulBeranda";
 import OnboardingBeranda from "@/components/OnboardingBeranda";
+import Faq from "@/components/Faq";
 import CtaBeranda from "@/components/CtaBeranda";
 
 const SocialProofBeranda = dynamic(() => import("@/components/SocialProofBeranda"));
-const VideoBeranda = dynamic(() => import("@/components/VideoBeranda"));
+
+const FAQ_ITEMS = [
+  {
+    q: "Apa itu Humanis?",
+    a: "Humanis adalah software HRIS all-in-one buatan Indonesia: database karyawan, absensi anti-manipulasi, payroll patuh regulasi, employee self service, rekrutmen, dan employee survey dalam satu sistem yang terintegrasi.",
+  },
+  {
+    q: "Modul apa saja yang tersedia?",
+    a: "Enam modul inti: Database Karyawan, Absensi & Jadwal Kerja, Payroll Management, Employee Self Service, Recruitment, dan Employee Survey. Semua saling terhubung dalam satu HR system.",
+  },
+  {
+    q: "Apakah bisa mulai dari satu modul saja?",
+    a: "Bisa. Mulai dari modul yang paling Anda butuhkan — misalnya Presensi saja — lalu tambah modul lain seperti Payroll kapan pun tim Anda siap.",
+  },
+  {
+    q: "Apakah payroll-nya patuh regulasi Indonesia?",
+    a: "Ya. Perhitungan PPh 21 skema TER terbaru dan iuran BPJS Kesehatan & Ketenagakerjaan berjalan otomatis, lengkap dengan slip gaji digital dan export data gaji ke format bank untuk transfer massal.",
+  },
+  {
+    q: "Bagaimana absensi mencegah kecurangan?",
+    a: "Check clock lewat aplikasi mobile dengan penguncian lokasi GPS (fake GPS / mock location ditolak), pencocokan wajah setiap presensi, dan aturan satu akun terikat satu perangkat.",
+  },
+  {
+    q: "Berapa lama sampai Humanis bisa dipakai?",
+    a: "Akses terbuka otomatis begitu pembayaran selesai — tanpa proyek implementasi. Setup mandiri memakai template Excel bawaan dan panduan langkah-demi-langkah, didampingi tim kami lewat WhatsApp.",
+  },
+  {
+    q: "Apakah ada uji coba gratis?",
+    a: "Ada. Uji coba 14 hari gratis, tanpa biaya implementasi. Anda memakai modul pilihan dengan data perusahaan sendiri selama masa uji coba.",
+  },
+];
 
 export const metadata: Metadata = {
   title: "Software HRIS Indonesia All-in-One — Coba Gratis",
@@ -98,14 +129,12 @@ const jsonLd = {
       publisher: { "@id": "https://humanis.id/#organization" },
     },
     {
-      "@type": "VideoObject",
-      name: "Preview Mobile Apps Humanis",
-      description:
-        "Cuplikan aplikasi mobile Humanis: presensi, ESS, dan slip gaji digital dari HP karyawan.",
-      thumbnailUrl: "https://i.ytimg.com/vi/j9wsVjAzT3o/hqdefault.jpg",
-      embedUrl: "https://www.youtube.com/embed/j9wsVjAzT3o",
-      contentUrl: "https://www.youtube.com/watch?v=j9wsVjAzT3o",
-      publisher: { "@id": "https://humanis.id/#organization" },
+      "@type": "FAQPage",
+      mainEntity: FAQ_ITEMS.map((it) => ({
+        "@type": "Question",
+        name: it.q,
+        acceptedAnswer: { "@type": "Answer", text: it.a },
+      })),
     },
     {
       "@type": "BreadcrumbList",
@@ -147,7 +176,14 @@ export default function Home() {
       </AnimatedSection>
 
       <AnimatedSection>
-        <VideoBeranda />
+        <Faq
+          id="faq"
+          eyebrow="FAQ"
+          title="Pertanyaan yang Sering Ditanyakan"
+          subtitle="Belum ketemu jawabannya? Tim kami siap bantu di chat live atau email hello@humanis.id."
+          centered
+          items={FAQ_ITEMS}
+        />
       </AnimatedSection>
 
       <AnimatedSection>

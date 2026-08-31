@@ -1,20 +1,19 @@
 import type { Metadata } from "next";
 import InnerHero from "@/components/InnerHero";
 import PricingHarga from "@/components/PricingHarga";
-import KalkulatorHarga from "@/components/KalkulatorHarga";
 import CtaNavy from "@/components/CtaNavy";
 
 export const metadata: Metadata = {
   title: { absolute: "Harga Software HRIS per Karyawan Transparan | Humanis" },
   description:
-    "Biaya aplikasi HR Indonesia terbuka. Paket Presensi & Payroll dari Rp 10.000, langganan HRIS bulanan, kalkulator biaya HRIS, tanpa biaya implementasi.",
+    "Biaya aplikasi HR Indonesia terbuka. Paket Presensi & Payroll dari Rp 10.000, langganan HRIS bulanan, tanpa biaya implementasi.",
   alternates: { canonical: "/harga" },
   openGraph: {
     type: "website",
     url: "https://humanis.id/harga",
     title: "Harga Software HRIS per Karyawan Transparan | Humanis",
     description:
-      "Harga HRIS Humanis transparan per rentang karyawan. Kalkulator biaya, tanpa biaya implementasi, uji coba gratis 14 hari.",
+      "Harga HRIS Humanis transparan per rentang karyawan. Tanpa biaya implementasi, uji coba gratis 14 hari.",
   },
   robots: { index: true, follow: true },
 };
@@ -59,9 +58,13 @@ export default function HargaPage() {
         sub="Tidak perlu develop dari awal, langsung pakai. Harga fleksibel sesuai jumlah karyawan, tanpa biaya implementasi, uji coba gratis 14 hari."
       />
       <PricingHarga />
-      <KalkulatorHarga />
       <CtaNavy
         id="mulai"
+        tone="neutral"
+        media={{
+          videoSrc: "/assets/humanis-ess-preview.mp4",
+          poster: "/assets/feature-stress-free-solution-mobile-mockup.jpg",
+        }}
         headline="Mulai Sebelum Gajian Berikutnya"
         sub="Seperti 100+ perusahaan lain, aktifkan Humanis hari ini dan tutup payroll berikutnya tanpa rekap manual."
         primary={{

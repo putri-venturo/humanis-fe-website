@@ -9,7 +9,14 @@
   }
 }
 
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .inner {
+  width: 100%;
   max-width: 760px;
   margin-inline: auto;
   display: flex;
@@ -47,6 +54,11 @@
   color: var(--color-gray-500);
   line-height: 1.6;
   max-width: 56ch;
+}
+
+.extra {
+  width: 100%;
+  margin-top: var(--space-12);
 }
 
 .ctas {

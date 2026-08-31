@@ -42,7 +42,20 @@
 }
 
 .label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
   white-space: nowrap;
+}
+
+.labelTitle {
+  font-weight: 700;
+}
+
+.labelSub {
+  font-weight: 400;
+  font-size: var(--text-caption);
+  opacity: 0.95;
 }
 
 @keyframes waPulse {

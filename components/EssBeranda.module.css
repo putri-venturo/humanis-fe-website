@@ -85,6 +85,14 @@
   font-size: var(--text-body-sm);
   color: rgba(255, 255, 255, 0.7);
   line-height: 1.55;
+  /* reserve 3 lines so every card's text block lines up */
+  min-height: calc(1.55em * 3);
+}
+
+@media (max-width: 620px) {
+  .cardDesc {
+    min-height: 0;
+  }
 }
 
 /* tighten the desktop grid for the compact card style */
