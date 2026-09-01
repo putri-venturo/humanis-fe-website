@@ -1,0 +1,129 @@
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  /* fade the effect out toward the bottom so it blends into the page */
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+}
+
+.blob {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(80px);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.blob[data-blob="1"] {
+  top: -18%;
+  left: -12%;
+  width: 46vw;
+  min-width: 420px;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgba(66, 71, 149, 0.42) 0%,
+    rgba(66, 71, 149, 0) 70%
+  );
+  animation: auroraA 24s ease-in-out infinite alternate;
+}
+
+.blob[data-blob="2"] {
+  top: -24%;
+  right: -14%;
+  width: 42vw;
+  min-width: 380px;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgba(26, 168, 158, 0.34) 0%,
+    rgba(26, 168, 158, 0) 70%
+  );
+  animation: auroraB 30s ease-in-out infinite alternate;
+}
+
+.blob[data-blob="3"] {
+  bottom: -34%;
+  left: 22%;
+  width: 40vw;
+  min-width: 360px;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgba(110, 115, 184, 0.34) 0%,
+    rgba(110, 115, 184, 0) 70%
+  );
+  animation: auroraC 27s ease-in-out infinite alternate;
+}
+
+.blob[data-blob="4"] {
+  top: 8%;
+  left: 38%;
+  width: 34vw;
+  min-width: 300px;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgba(95, 198, 190, 0.22) 0%,
+    rgba(95, 198, 190, 0) 70%
+  );
+  animation: auroraD 33s ease-in-out infinite alternate;
+}
+
+@keyframes auroraA {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.18);
+  }
+  100% {
+    transform: translate3d(2%, 10%, 0) scale(1.05);
+  }
+}
+
+@keyframes auroraB {
+  0% {
+    transform: translate3d(4%, -2%, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-8%, 8%, 0) scale(1.22);
+  }
+  100% {
+    transform: translate3d(-2%, -6%, 0) scale(1);
+  }
+}
+
+@keyframes auroraC {
+  0% {
+    transform: translate3d(0, 6%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-10%, -8%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(8%, 2%, 0) scale(1.08);
+  }
+}
+
+@keyframes auroraD {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(0.95);
+  }
+  50% {
+    transform: translate3d(6%, -6%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-6%, 4%, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none !important;
+  }
+}

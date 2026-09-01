@@ -1,3 +1,7 @@
+.noPadTop {
+  padding-top: 0 !important;
+}
+
 .eyebrowCenter {
   display: block;
   text-align: center;

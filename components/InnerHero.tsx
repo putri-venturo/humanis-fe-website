@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import AuroraBackground from "./AuroraBackground";
 import styles from "./InnerHero.module.css";
 
 type Cta = { label: string; href: string; title: string; microcopy?: string };
@@ -32,6 +33,8 @@ export default function InnerHero({
 }: Props) {
   return (
     <section className={styles.hero}>
+      <AuroraBackground />
+
       <div className={`container ${styles.wrap}`}>
         <div className={styles.inner}>
           {crumb ? (

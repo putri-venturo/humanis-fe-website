@@ -72,11 +72,13 @@ export default function PaketBerlangganan() {
   return (
     <section id="pilih-paket" className="section">
       <div className={`container ${styles.wrap}`}>
-        <span className="eyebrow">Pilih Paket Langganan</span>
-        <h2 className="sectionTitle">Pilih Paket Langganan Anda</h2>
-        <p className="sectionLead">
-          Tidak perlu develop dari awal, langsung pakai. Harga fleksibel sesuai jumlah karyawan.
-        </p>
+        <div className={styles.header}>
+          <span className="eyebrow">Pilih Paket Langganan</span>
+          <h2 className="sectionTitle">Daftar Humanis Sekarang</h2>
+          <p className="sectionLead">
+            Tidak perlu develop dari awal, langsung pakai. Harga fleksibel sesuai jumlah karyawan.
+          </p>
+        </div>
 
         <div className={styles.layout}>
           <div className={styles.left}>
@@ -144,18 +146,6 @@ export default function PaketBerlangganan() {
               ) : null}
             </ul>
 
-            <p className={styles.notes}>
-              Harga mengacu data company profile Humanis; price list resmi sedang dikonfirmasi
-              sebelum tayang. Tanpa biaya implementasi. Setup mandiri dengan template import +
-              panduan + bantuan WhatsApp. Penghematan per tier: 14% / 28% / 43% lebih hemat.
-            </p>
-            <a
-              href="/harga"
-              className={styles.compareLink}
-              title="Lihat perbandingan lengkap dan kalkulator di halaman Harga"
-            >
-              Lihat perbandingan lengkap &amp; kalkulator
-            </a>
           </div>
 
           <aside id="ringkasan-pesanan" className={styles.summary} aria-live="polite">

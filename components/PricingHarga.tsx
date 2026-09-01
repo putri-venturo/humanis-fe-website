@@ -98,7 +98,7 @@ export default function PricingHarga() {
   const [billing, setBilling] = useState<Billing>("annual");
 
   return (
-    <AnimatedSection id="paket" className="section">
+    <AnimatedSection id="paket" className={`section ${styles.noPadTop}`}>
       <div className="container">
         <span className={`eyebrow ${styles.eyebrowCenter}`}>Pilih Paket Modul</span>
 

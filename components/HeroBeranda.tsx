@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { animate, stagger, utils } from "animejs";
+import AuroraBackground from "./AuroraBackground";
 import styles from "./HeroBeranda.module.css";
 
 const STATS = [
@@ -62,6 +63,8 @@ export default function HeroBeranda() {
 
   return (
     <section className={styles.hero}>
+      <AuroraBackground />
+
       <div ref={particlesRef} className={styles.particles} aria-hidden="true">
         {Array.from({ length: 10 }).map((_, i) => (
           <span

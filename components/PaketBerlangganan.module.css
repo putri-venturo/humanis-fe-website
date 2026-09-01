@@ -3,6 +3,15 @@
   margin-inline: auto;
 }
 
+.header {
+  text-align: center;
+  padding-bottom: var(--space-8);
+}
+
+.header .sectionLead {
+  margin-inline: auto;
+}
+
 .layout {
   margin-top: var(--space-8);
   display: grid;
