@@ -8,7 +8,8 @@
   padding-bottom: var(--space-8);
 }
 
-.header .sectionLead {
+.header :global(.sectionTitle),
+.header :global(.sectionLead) {
   margin-inline: auto;
 }
 
