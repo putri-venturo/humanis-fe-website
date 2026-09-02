@@ -1,0 +1,96 @@
+<p>Humanis adalah aplikasi <strong>HRIS (Human Resource Information System)</strong> berbasis web. Semua urusan kepegawaian — mulai dari data karyawan, absensi harian, pengajuan izin dan cuti, reimbursement, sampai penggajian dan rekrutmen — dikerjakan dari satu dashboard yang sama.</p>
+<p>Panduan ini disusun per modul mengikuti menu utama di aplikasi, sehingga kamu bisa langsung lompat ke bagian yang dibutuhkan.</p>
+<h2>Struktur menu utama</h2>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Untuk apa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Home</strong></td>
+<td>Dashboard ringkasan: kehadiran hari ini, pengajuan tertunda, kontrak &amp; ulang tahun, grafik penggajian.</td>
+</tr>
+<tr>
+<td><strong>Karyawan</strong></td>
+<td>Data karyawan, status &amp; perubahan (mutasi, promosi, resign), memo, saran dan masukan, serta laporan.</td>
+</tr>
+<tr>
+<td><strong>Attendance</strong></td>
+<td>Jadwal kerja, check clock, kunjungan klien, lembur, perubahan jadwal, izin, cuti tahunan, laporan.</td>
+</tr>
+<tr>
+<td><strong>Reimbursement</strong></td>
+<td>Pengajuan dan persetujuan penggantian biaya, beserta laporannya.</td>
+</tr>
+<tr>
+<td><strong>Payroll</strong></td>
+<td>Penggajian, pinjaman karyawan, pembayaran, dan laporan keuangan kepegawaian.</td>
+</tr>
+<tr>
+<td><strong>Recruitment</strong></td>
+<td>Dashboard rekrutmen: lowongan, pelamar, dan tahapan seleksi.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 Ikon ⚙️ di kanan atas berisi <strong>Pengaturan Perusahaan</strong> (data perusahaan, jabatan, cabang, hari libur, kebijakan). Sebaiknya bagian ini diisi lebih dulu sebelum menambahkan karyawan.</p>
+</blockquote>
+<h2>Cara membaca panduan ini</h2>
+<p>Panduan ini disusun <strong>per tugas</strong>, bukan per menu — jadi carilah pekerjaan yang ingin kamu lakukan ("Memproses Mutasi Karyawan"), bukan nama menunya. Halaman dikelompokkan ke dalam kategori di sidebar kiri mengikuti area kerja: Data Karyawan, Jadwal Kerja, Absensi, Cuti Tahunan, Lembur, Garis Persetujuan, Payroll, BPJS &amp; PPh 21, Reimbursement, Pinjaman, Recruitment, dan Pengaturan.</p>
+<ol>
+<li>Langkah ditulis berurutan dan diberi nomor — ikuti dari atas ke bawah.</li>
+<li>Setiap langkah penting disertai screenshot layar aslinya, jadi kamu bisa mencocokkan tampilan.</li>
+<li>Tabel dipakai untuk menjelaskan isi setiap kolom atau field.</li>
+<li>Kotak kuning berisi tips atau hal yang perlu diperhatikan.</li>
+<li>Tombol <strong>← Sebelumnya / Selanjutnya →</strong> di bawah halaman mengikuti urutan belajar yang disarankan.</li>
+</ol>
+<h3>Kotak "Siapa mengerjakan apa"</h3>
+<p>Sebagian halaman dibuka dengan kotak <strong>Siapa mengerjakan apa</strong>. Ini penting karena banyak proses di Humanis tidak dikerjakan sendirian oleh tim HR:</p>
+<table>
+<thead>
+<tr>
+<th>Dikerjakan karyawan (aplikasi)</th>
+<th>Dikerjakan tim HR (web admin)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clock in &amp; clock out, presensi manual</td>
+<td>Menyusun jadwal kerja</td>
+</tr>
+<tr>
+<td>Mengajukan izin, cuti, lembur</td>
+<td>Menyiapkan Master Izin dan aturan lembur</td>
+</tr>
+<tr>
+<td>Mengajukan dinas luar, tukar shift, tukar off</td>
+<td>Mengatur saldo cuti tahunan</td>
+</tr>
+<tr>
+<td>Mencatat kunjungan klien</td>
+<td>Menetapkan garis persetujuan</td>
+</tr>
+<tr>
+<td>Mengajukan reimbursement, pinjaman, resign</td>
+<td>Memeriksa, menyetujui, dan menjalankan penggajian</td>
+</tr>
+</tbody>
+</table>
+<p>Singkatnya: <strong>karyawan mengajukan, HR mengatur dan memutuskan.</strong> Tombol tambah di web admin tetap ada sebagai jalur cadangan, tapi jalur normalnya berangkat dari aplikasi karyawan.</p>
+<p>Pembagian ini bukan kebetulan — Humanis dibangun di atas sistem <strong>ESS (Employee Self Service)</strong>. Artinya karyawan mengurus sendiri hal-hal yang menyangkut dirinya: presensi, pengajuan, pembaruan data, sampai melihat slip gaji. Konsekuensinya bagi tim HR: <strong>pekerjaanmu bergeser dari menginput ke menyiapkan dan memutuskan.</strong> Kalau pengaturannya benar, sebagian besar data akan mengalir sendiri.</p>
+<h2>Aplikasi mobile karyawan</h2>
+<p>Humanis punya dua sisi yang saling terhubung: <strong>web admin</strong> yang kamu pakai, dan <strong>aplikasi mobile</strong> yang dipakai karyawan. Hampir semua data di web admin lahir dari aplikasi ini — presensi, pengajuan izin, lembur, sampai resign.</p>
+<div class="phones">
+<p><img alt="Beranda aplikasi Humanis" src="/panduan/screenshots/hp-app-home.jpg" />
+<img alt="Informasi Perusahaan di aplikasi" src="/panduan/screenshots/hp-info-perusahaan.jpg" /></p>
+</div>
+<p class="cap">Beranda aplikasi karyawan dan menu Informasi Perusahaan.</p>
+
+<p>Beranda memuat kartu <strong>Clock In / Clock Out</strong>, deretan pintasan (<strong>Izin, Reimbursement, Lembur, Pinjaman, Tukar Shift, Tukar Off, Dinas Luar, Kunjungan Klien</strong>), <strong>Pengajuan Tertunda Saya</strong>, dan daftar <strong>Memo</strong>. Lima tab di bawah: <strong>Home · Kehadiran · Informasi · Approval · Personal</strong>.</p>
+<p>Menu <strong>Informasi</strong> berisi dokumen perusahaan yang bisa dibuka karyawan, misalnya <em>Company Overview</em> dan <em>Peraturan Perusahaan</em>.</p>
+<blockquote>
+<p>💡 Di panduan ini, setiap halaman tugas diakhiri bagian <strong>📱 Sisi karyawan</strong> yang menunjukkan tampilan aplikasi untuk proses yang sama — supaya alurnya terbaca utuh dari pengajuan sampai persetujuan.</p>
+</blockquote>

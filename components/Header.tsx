@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "Fitur", href: "/fitur" },
   { label: "Harga", href: "/harga" },
   { label: "Testimoni", href: "/#testimoni" },
+  { label: "Panduan", href: "/panduan" },
 ];
 
 export default function Header() {

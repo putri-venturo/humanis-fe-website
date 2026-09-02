@@ -1,0 +1,128 @@
+<blockquote>
+<p>⚠️ Bab ini menyusun urutan kerjanya. Rincian layar penggajian sendiri masih menunggu build formula baru — lihat <a href='/penggajian'>Menjalankan Penggajian</a>.</p>
+</blockquote>
+<p>Penggajian bukan pekerjaan satu tombol. Angka yang keluar hanya sebaik data yang masuk sepanjang bulan.</p>
+<h2>1. Sebelum menjalankan penggajian</h2>
+<p>Periksa lima hal berikut, semuanya bisa diselesaikan dalam satu sesi:</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Yang diperiksa</th>
+<th>Cara cepat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Presensi</strong> sudah bersih</td>
+<td>Check Clock → saring <strong>Periode</strong> + status <strong>Menunggu</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Izin &amp; cuti</strong> sudah diproses</td>
+<td>Izin → status <strong>Menunggu</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Lembur</strong> sudah disetujui</td>
+<td>Lembur → saring <strong>Disetujui + Belum Dibayar</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Reimbursement</strong> sudah diputuskan</td>
+<td>Reimbursement → status <strong>Menunggu</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Penyesuaian gaji &amp; kontrak</strong> sudah berlaku</td>
+<td>Penyesuaian Gaji → cek <strong>Tanggal Efektif</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 Saringan <strong>Disetujui + Belum Dibayar</strong> pada Lembur adalah daftar yang harus ikut terbayar periode ini. Menjalankan penggajian sebelum lembur disetujui membuatnya tertunda satu bulan penuh.</p>
+</blockquote>
+<h2>2. Perhatikan Periode, bukan tanggal</h2>
+<p>Penggajian menghitung berdasarkan <strong>Periode</strong> — misalnya <em>26 Juni – 25 Juli</em> — meski dibuat tanggal 7 Juli. Semua pemeriksaan di atas harus mengikuti rentang periode itu, bukan bulan kalender.</p>
+<blockquote>
+<p>💡 Inilah sumber keluhan paling umum: "lembur saya tanggal 27 kok belum dibayar?". Cocokkan tanggalnya dengan <strong>Periode</strong> penggajian lebih dulu — biasanya lemburnya masuk periode berikutnya, bukan hilang.</p>
+</blockquote>
+<h2>3. Menjalankan dan menyetujui</h2>
+<p>Alur statusnya: <strong>Draft → Pending → Approved</strong>.</p>
+<ol>
+<li>Buat penggajian, sistem menarik data periode tersebut. Tersimpan sebagai <strong>Draft</strong>.</li>
+<li>Periksa hasilnya selagi masih Draft — inilah satu-satunya waktu yang nyaman untuk mengoreksi.</li>
+<li>Ajukan, lalu setujui sesuai garis persetujuan.</li>
+<li>Begitu <strong>Approved</strong>, slip gaji langsung bisa dibuka karyawan di aplikasi.</li>
+</ol>
+<blockquote>
+<p>💡 Setelah Approved, koreksi apa pun akan terlihat karyawan. Selesaikan semua pemeriksaan di tahap Draft.</p>
+</blockquote>
+<h2>4. Sesudah penggajian</h2>
+<table>
+<thead>
+<tr>
+<th>Yang menyusul</th>
+<th>Di mana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tagihan <strong>BPJS Kesehatan</strong> dan <strong>BPJS Ketenagakerjaan</strong> terbentuk</td>
+<td>Payroll → Pembayaran</td>
+</tr>
+<tr>
+<td>Tagihan <strong>PPh 21</strong> terbentuk</td>
+<td>Payroll → Pembayaran</td>
+</tr>
+<tr>
+<td><strong>Slip gaji</strong> bisa dibuka karyawan</td>
+<td>Aplikasi → tombol Slip Gaji</td>
+</tr>
+<tr>
+<td><strong>Cicilan pinjaman</strong> terpotong sesuai kesepakatan</td>
+<td>Payroll → Pinjaman</td>
+</tr>
+</tbody>
+</table>
+<p>Satu bulan bisa memuat beberapa baris tagihan karena berasal dari beberapa kode penggajian. Periode baru lunas ketika <strong>semua</strong> barisnya dibayar.</p>
+<blockquote>
+<p>💡 Kalau nominal tagihan terasa salah, jangan mencari penyebabnya di halaman pembayaran. Tagihan lahir dari penggajian, dan penggajian lahir dari <strong>komponen gaji</strong> serta <strong>status PTKP</strong> karyawan — telusuri ke sana.</p>
+</blockquote>
+<h2>5. Empat jenis penggajian</h2>
+<p>Satu bulan bisa memuat lebih dari satu penerbitan:</p>
+<table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Kode</th>
+<th>Untuk apa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Penggajian Reguler</strong></td>
+<td><code>PYR…</code></td>
+<td>Gaji bulanan</td>
+</tr>
+<tr>
+<td><strong>Penggajian Non Reguler</strong></td>
+<td><code>NRG…</code></td>
+<td>Pembayaran di luar siklus normal</td>
+</tr>
+<tr>
+<td><strong>THR</strong></td>
+<td><code>THD…</code></td>
+<td>Tunjangan hari raya</td>
+</tr>
+<tr>
+<td><strong>Severance &amp; Compensation</strong></td>
+<td><code>PYR…</code></td>
+<td>Pesangon karyawan yang keluar</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 Karena terpisah, angka <strong>Total Gaji</strong> yang dilihat karyawan di aplikasi adalah penjumlahan seluruh penerbitan bulan itu — wajar bila berbeda dari nominal satu slip.</p>
+</blockquote>

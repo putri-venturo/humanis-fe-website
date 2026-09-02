@@ -1,0 +1,56 @@
+<blockquote>
+<p><strong>Siapa mengerjakan apa.</strong> Tagihan terbentuk <strong>otomatis dari penggajian yang sudah dibuat</strong>. Tugas HR dan keuangan adalah memantau dan mencatat pembayarannya.</p>
+<p>⚠️ <strong>Bab ini belum final.</strong> Formula penggajian sedang dalam proses pembaruan, jadi tampilan layar dan sebagian angkanya masih bisa berubah. Isi di bawah disusun dari versi yang berjalan saat ini dan akan disesuaikan begitu versi barunya siap.</p>
+</blockquote>
+<p>Tiga halaman di bawah <strong>Payroll → Pembayaran</strong> bekerja dengan pola yang sama:</p>
+<ul>
+<li><strong>BPJS Kesehatan</strong> — <code>/keuangan/pembayaran-bpjs-kesehatan</code></li>
+<li><strong>BPJS Ketenagakerjaan</strong> — <code>/keuangan/pembayaran-bpjs-ketenagakerjaan</code></li>
+<li><strong>PPh 21</strong> — <code>/keuangan/pembayaran-pph21</code></li>
+</ul>
+<h2>1. Membaca daftar tagihan</h2>
+<p>Daftar dikelompokkan per <strong>Periode Iuran</strong> (bulan), dengan penanda <strong>Belum Dibayar</strong> pada kelompok yang belum diselesaikan.</p>
+<table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Periode Iuran</strong></td>
+<td>Bulan iuran, beserta status pembayarannya</td>
+</tr>
+<tr>
+<td><strong>Kode Penggajian</strong></td>
+<td>Penggajian yang melahirkan tagihan ini, misalnya <code>PYR26040007</code></td>
+</tr>
+<tr>
+<td><strong>Tujuan</strong></td>
+<td>Semua Karyawan atau departemen tertentu</td>
+</tr>
+<tr>
+<td><strong>Tagihan</strong></td>
+<td><strong>Jml Karyawan</strong> dan <strong>Total</strong> nominalnya</td>
+</tr>
+<tr>
+<td><strong>Pembayaran</strong></td>
+<td><strong>Tanggal Bayar</strong>, <strong>Status</strong>, dan <strong>Total Bayar</strong></td>
+</tr>
+<tr>
+<td><strong>Dibuat Oleh</strong></td>
+<td>Penyusun tagihan</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Menyaring</h2>
+<p>Gunakan <strong>Cari Berdasarkan Departemen</strong> dan pemilih <strong>tahun</strong>, lalu klik <strong>Cari</strong>.</p>
+<h2>3. Mencatat pembayaran</h2>
+<p>Gunakan kolom <strong>Actions</strong> pada baris tagihan untuk mencatat pembayaran. Setelah tercatat, <strong>Tanggal Bayar</strong>, <strong>Status</strong>, dan <strong>Total Bayar</strong> terisi, dan penanda <em>Belum Dibayar</em> pada kelompok periode akan hilang.</p>
+<blockquote>
+<p>💡 Satu bulan bisa memuat beberapa baris tagihan karena berasal dari beberapa kode penggajian. Periode baru dianggap lunas ketika semua barisnya sudah dibayar — jangan berhenti setelah membayar baris pertama.</p>
+<p>💡 Karena tagihan lahir dari penggajian, tagihan yang nominalnya terasa salah hampir selalu berakar pada komponen gaji atau status PTKP karyawan, bukan pada halaman ini. Telusuri ke sana.</p>
+</blockquote>
+<h2>4. Laporannya</h2>
+<p>Submenu <strong>Payroll → Laporan</strong> menyediakan <strong>Laporan BPJS Ketenagakerjaan</strong>, <strong>Laporan BPJS Kesehatan</strong>, dan <strong>Laporan PPh 21</strong> untuk keperluan pelaporan ke instansi. Semuanya bekerja dengan pola pilih penyaring → <strong>Tampilkan</strong>.</p>

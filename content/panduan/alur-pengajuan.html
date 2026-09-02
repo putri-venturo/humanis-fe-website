@@ -1,0 +1,155 @@
+<p>Hampir semua pengajuan di Humanis mengikuti pola yang sama. Sekali memahami polanya, kamu tidak perlu mempelajari tiap modul dari nol.</p>
+<h2>1. Pola yang berlaku di semua modul</h2>
+<table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th>Siapa</th>
+<th>Di mana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Persiapan</strong></td>
+<td>Tim HR</td>
+<td>Web admin — menyiapkan master data dan aturannya</td>
+</tr>
+<tr>
+<td><strong>Pengajuan</strong></td>
+<td>Karyawan</td>
+<td>Aplikasi — mengisi form dan melampirkan bukti</td>
+</tr>
+<tr>
+<td><strong>Persetujuan</strong></td>
+<td>Penyetuju</td>
+<td>Tab <strong>Approval</strong> di aplikasi, atau web admin</td>
+</tr>
+<tr>
+<td><strong>Akibatnya</strong></td>
+<td>Sistem</td>
+<td>Data ikut berubah: saldo cuti terpotong, gaji tersesuaikan, jadwal tertukar</td>
+</tr>
+</tbody>
+</table>
+<p>Yang berbeda antar modul hanyalah <strong>apa yang disiapkan</strong> pada tahap pertama:</p>
+<table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>Yang harus disiapkan HR lebih dulu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Izin &amp; Cuti</strong></td>
+<td>Master Izin, lalu saldo cuti tahunan</td>
+</tr>
+<tr>
+<td><strong>Lembur</strong></td>
+<td>Pengaturan aturan dan tarif lembur</td>
+</tr>
+<tr>
+<td><strong>Reimbursement</strong></td>
+<td>Master Reimbursement (jenis klaim)</td>
+</tr>
+<tr>
+<td><strong>Pinjaman</strong></td>
+<td>Pengaturan Pinjaman (maksimal pinjaman &amp; cicilan)</td>
+</tr>
+<tr>
+<td><strong>Surat Peringatan</strong></td>
+<td>Master Jenis Pelanggaran</td>
+</tr>
+<tr>
+<td><strong>Resign</strong></td>
+<td>Master Exit (daftar alasan keluar)</td>
+</tr>
+<tr>
+<td><strong>Dinas Luar, Kunjungan Klien, Tukar Shift/Off</strong></td>
+<td>Tidak ada master — cukup garis persetujuan</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 Kalau karyawan melapor "pilihannya tidak ada di aplikasi", jawabannya hampir selalu ada di kolom kanan tabel ini. Master datanya belum diisi.</p>
+</blockquote>
+<h2>2. Membaca status pengajuan</h2>
+<p>Status seperti <strong>Menunggu (1/2)</strong> berarti: butuh 2 persetujuan, 1 sudah masuk. Angka itu berasal dari <strong>Garis Persetujuan</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Artinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Menunggu (0/2)</strong></td>
+<td>Belum ada satu pun penyetuju memproses</td>
+</tr>
+<tr>
+<td><strong>Menunggu (1/2)</strong></td>
+<td>Satu dari dua penyetuju sudah memproses</td>
+</tr>
+<tr>
+<td><strong>Menunggu (0/0)</strong></td>
+<td>⚠️ Tidak ditemukan hierarki persetujuan yang cocok</td>
+</tr>
+<tr>
+<td><strong>Disetujui</strong></td>
+<td>Selesai — datanya sudah berlaku</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>Menunggu (0/0) bukan berarti aman menunggu.</strong> Sistem menyatakan bahwa bila hierarki persetujuan yang sesuai tidak ditemukan, pengajuan akan <strong>auto approve</strong>. Periksa Garis Persetujuan untuk jenis pengajuan itu.</p>
+</blockquote>
+<h2>3. Tiga tempat pengajuan paling sering macet</h2>
+<p><strong>a. Master data belum diisi.</strong> Gejalanya: karyawan tidak menemukan pilihan yang dibutuhkan di aplikasi. Perbaikan ada di menu <strong>Master …</strong> pada modul terkait.</p>
+<p><strong>b. Garis persetujuan belum diatur.</strong> Gejalanya: status <strong>(0/0)</strong>, atau pengajuan lolos tanpa diperiksa siapa pun. Perbaikan di <strong>Pengaturan → Hak Akses - Approval</strong>, dan ingat mengisi <strong>kedua panel</strong> — <em>ESS: Mobile Apps</em> dan <em>Web Admin</em>.</p>
+<p><strong>c. Penyetujunya salah orang.</strong> Gejalanya: pengajuan menumpuk pada seseorang yang jarang membuka aplikasi. Kalau garis persetujuannya memakai <strong>Atasan Tingkat I</strong>, penyebabnya bukan di garis persetujuan melainkan di <strong>susunan Jabatan</strong> atau kolom <strong>Atasan Langsung</strong> pada profil karyawan.</p>
+<blockquote>
+<p>💡 Urutan penelusuran yang paling cepat: <strong>status pengajuan → garis persetujuan → susunan jabatan → atasan langsung di profil karyawan.</strong> Hampir semua kasus selesai di salah satu dari empat titik ini.</p>
+</blockquote>
+<h2>4. Setelah disetujui, apa yang berubah</h2>
+<table>
+<thead>
+<tr>
+<th>Pengajuan</th>
+<th>Efeknya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Izin (Cuti Tahunan)</strong></td>
+<td>Saldo cuti karyawan terpotong</td>
+</tr>
+<tr>
+<td><strong>Lembur</strong></td>
+<td>Masuk antrean pembayaran — bertanda <em>Belum dibayar</em> sampai ikut penggajian</td>
+</tr>
+<tr>
+<td><strong>Reimbursement</strong></td>
+<td>Mengurangi sisa plafon karyawan</td>
+</tr>
+<tr>
+<td><strong>Pinjaman</strong></td>
+<td>Muncul sebagai cicilan berjalan dan sisa pinjaman</td>
+</tr>
+<tr>
+<td><strong>Kontrak Kerja / Penyesuaian Gaji</strong></td>
+<td>Nominal gaji baru berlaku sejak <strong>Tanggal Efektif</strong></td>
+</tr>
+<tr>
+<td><strong>Mutasi</strong></td>
+<td>Struktur jabatan berubah, bagan organisasi ikut menyesuaikan</td>
+</tr>
+<tr>
+<td><strong>Dinas Luar / Tukar Shift / Tukar Off</strong></td>
+<td>Cara presensi hari itu ikut berubah</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 Perhatikan bahwa <strong>disetujui</strong> tidak selalu berarti <strong>dibayar</strong>. Lembur dan reimbursement baru benar-benar keluar saat masuk proses penggajian.</p>
+</blockquote>
