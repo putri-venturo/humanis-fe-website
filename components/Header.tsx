@@ -62,8 +62,11 @@ export default function Header() {
   };
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
-      <div className={`container ${styles.bar}`}>
+    <>
+      <header
+        className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${open ? styles.headerOpen : ""}`}
+      >
+        <div className={`container ${styles.bar}`}>
         <Link href="/" className={styles.logoLink} title="Humanis HRIS All-in-One" aria-label="Humanis — beranda">
           <Image
             src="/assets/logo-humanis-primary.png"
@@ -114,7 +117,8 @@ export default function Header() {
             {open ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
           </button>
         </div>
-      </div>
+        </div>
+      </header>
 
       <div
         id="mobile-drawer"
@@ -147,6 +151,6 @@ export default function Header() {
           </Link>
         </nav>
       </div>
-    </header>
+    </>
   );
 }

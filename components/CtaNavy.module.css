@@ -68,6 +68,15 @@
   .split {
     grid-template-columns: 1fr;
     gap: var(--space-8);
+    text-align: center;
+  }
+
+  .content {
+    align-items: center;
+  }
+
+  .content .ctaGroup {
+    justify-content: center;
   }
 }
 

@@ -104,13 +104,34 @@
 
 @media (max-width: 900px) {
   .layout {
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  /* Let .main children become direct flex items so the video
+     can sit between the subtitle and the benefit cards. */
+  .main {
+    display: contents;
+  }
+
+  .valueProp {
+    order: 1;
   }
 
   .videoWrap {
     position: static;
-    order: -1;
+    order: 2;
+    align-self: stretch;
+    justify-content: center;
+    margin-top: var(--space-8);
+    min-width: 0;
+  }
+
+  .cardsCol {
+    order: 3;
+    min-width: 0;
   }
 
   .video {

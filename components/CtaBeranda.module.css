@@ -65,8 +65,27 @@
 }
 
 @media (max-width: 860px) {
+  .container {
+    padding-inline: var(--container-pad);
+  }
+
   .wrap {
     grid-template-columns: 1fr;
     gap: var(--space-8);
+    text-align: center;
+    justify-items: center;
+  }
+
+  .headline,
+  .subtitle {
+    max-width: none;
+  }
+
+  .media {
+    width: 100%;
+  }
+
+  .ctaGroup {
+    justify-content: center;
   }
 }

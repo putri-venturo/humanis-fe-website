@@ -158,7 +158,8 @@ export default function Footer() {
       </div>
 
       <div className={`container ${styles.bottomBar}`}>
-        <p>&copy; {new Date().getFullYear()} Humanis · PT. Powerman Indonesia. Semua hak dilindungi.</p>
+        <p>&copy; {new Date().getFullYear()} Humanis · PT. Powerman Indonesia.</p>
+        <p>Semua hak dilindungi.</p>
         <p>Kelola HR Lebih Praktis, Tanpa Drama.</p>
       </div>
     </footer>

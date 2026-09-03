@@ -70,11 +70,9 @@
 
 @media (max-width: 600px) {
   .pill {
-    padding: 8px;
-  }
-
-  .label {
-    display: none;
+    gap: var(--space-2);
+    padding: 6px 16px 6px 6px;
+    font-size: var(--text-caption);
   }
 }
 

@@ -169,8 +169,15 @@
 
 @media (max-width: 900px) {
   .grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-12);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Let copy children become direct flex items so the illustration
+     can sit between the subtitle and the CTA button. */
+  .copy {
+    display: contents;
   }
 
   .headline,
@@ -178,8 +185,25 @@
     max-width: none;
   }
 
+  .headline {
+    order: 1;
+  }
+
+  .sub {
+    order: 2;
+  }
+
   .imageWrap {
-    order: -1;
+    order: 3;
+    margin-top: var(--space-8);
     transform: none !important;
+  }
+
+  .heroCtas {
+    order: 4;
+  }
+
+  .stats {
+    order: 5;
   }
 }
